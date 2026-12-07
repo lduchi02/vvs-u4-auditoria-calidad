@@ -18,7 +18,7 @@
 | CP-12 | Recuperación | RNF-01, RF-05 | Recuperabilidad | Conjetura de errores | Archivo inexistente; carpeta de datos inexistente | Lista vacía; el archivo y la carpeta se crean al guardar | Alta | Sí (2) | Pasa | Pasa |
 | CP-13 | Recuperación | RNF-01 | Tolerancia a fallos y recuperabilidad | Conjetura de errores | JSON truncado; estructura no reconocida; estado desconocido; sin temporales tras guardar | No se detiene; copia `.corrupto-<fecha>` con el contenido original; aviso; continúa con lista vacía | Alta | Sí (4) | **Falla** (DEF-01) | Pasa |
 | CP-14 | Integración | RF-01 a RF-04, RF-07 | Completitud y tolerancia a fallos | Casos de uso de extremo a extremo | Flujo completo por la CLI; cinco errores de uso; ayuda; fallo de persistencia; proceso real con archivo dañado | Códigos 0, 1 y 2 según el caso; mensajes sin traza interna | Alta | Sí (9) | **Falla** (DEF-01) | Pasa |
-| CP-15 | Negativo (exploratorio) | RF-02, RF-06 | Integridad | Prueba exploratoria | `listar --estado terminada` | Error de validación con código 1, igual que en `estado` | Baja | No (manual) | No ejecutado | — |
+| CP-15 | Negativo (exploratorio) | RF-02, RF-06 | Integridad | Prueba exploratoria | `listar --estado terminada` | Error de validación con código 1, igual que en `estado` | Baja | No (manual) | No ejecutado | **Falla** (DEF-04) |
 
 ## Ubicación de las pruebas
 

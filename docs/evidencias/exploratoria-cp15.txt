@@ -1,0 +1,16 @@
+# CP-15 · Sesión exploratoria sobre filtros y mensajes (manual)
+# Fecha: 2026-12-06 19:46 (UTC-5)
+# Commit: 33328fe (main)
+# Objetivo: comparar cómo responden `listar` y `estado` ante el mismo estado inexistente.
+
+$ node src/cli.js crear "Revisar dictamen"
+Tarea creada: #1 [pendiente] Revisar dictamen (prioridad media)
+$ node src/cli.js listar --estado terminada; echo "código de salida: $?"
+No hay tareas registradas.
+código de salida: 0
+$ node src/cli.js estado 1 terminada; echo "código de salida: $?"
+Error: Estado no válido. Valores permitidos: pendiente, en_progreso, completada
+código de salida: 1
+
+# Resultado: FALLA. `estado` rechaza "terminada" con código 1, pero `listar` la acepta y responde con una lista vacía y código 0.
+# Se registra DEF-04 (severidad baja).

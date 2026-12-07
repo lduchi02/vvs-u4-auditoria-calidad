@@ -7,6 +7,7 @@ Severidad según la escala definida en la Fase A (crítica, alta, media, baja).
 | DEF-01 | Un archivo de datos dañado detiene la aplicación | Alta | CP-13, CP-14 | Cerrado |
 | DEF-02 | Ids repetidos después de eliminar una tarea | Crítica | CP-06 | Cerrado |
 | DEF-03 | Se acepta un título formado solo por espacios | Media | CP-07 | Cerrado |
+| DEF-04 | `listar` acepta un filtro de estado inexistente | Baja | CP-15 | Abierto (diferido a la versión 1.1) |
 
 ## DEF-01 · Un archivo de datos dañado detiene la aplicación
 
@@ -46,3 +47,15 @@ Severidad según la escala definida en la Fase A (crítica, alta, media, baja).
 - **Corrección:** commit `8c0c12c` (rama `fix/defectos-ejecucion-1`, pull request #1).
 - **Verificación:** reejecución completa de la suite, 50/50 pruebas aprobadas (`evidencias/reejecucion.txt`).
 - **Estado:** Cerrado.
+
+## DEF-04 · `listar` acepta un filtro de estado inexistente
+
+- **Severidad:** Baja
+- **Caso que lo detectó:** CP-15
+- **Pasos:** 1) Crear una tarea. 2) Ejecutar `node src/cli.js listar --estado terminada`.
+- **Resultado esperado:** Error de validación («Estado no válido…») y código 1, igual que en `estado`.
+- **Resultado obtenido:** Muestra «No hay tareas registradas.» y termina con código 0. Si el usuario escribe mal el estado, puede creer que no tiene tareas.
+- **Causa:** `GestorTareas.listar()` filtra sin llamar a `validarEstado()`.
+- **Evidencia:** `evidencias/exploratoria-cp15.txt`
+- **Decisión:** se difiere a la versión 1.1. No modifica datos y tiene una alternativa (listar sin filtro); la corrección se incluye en la mejora 2 del dictamen junto con su prueba automatizada.
+- **Estado:** Abierto.
