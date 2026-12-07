@@ -13,7 +13,7 @@ function validarTitulo(titulo) {
     throw new ErrorValidacion('El título es obligatorio y debe ser un texto', 'titulo');
   }
   const limpio = titulo.trim();
-  if (titulo.length < TITULO_MIN || titulo.length > TITULO_MAX) {
+  if (limpio.length < TITULO_MIN || limpio.length > TITULO_MAX) {
     throw new ErrorValidacion(
       `El título debe tener entre ${TITULO_MIN} y ${TITULO_MAX} caracteres`,
       'titulo'

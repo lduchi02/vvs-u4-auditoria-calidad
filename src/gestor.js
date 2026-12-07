@@ -28,7 +28,8 @@ class GestorTareas {
       actualizadaEn: ahora,
     };
     const datos = this.repositorio.cargar();
-    nueva.id = datos.tareas.length + 1;
+    nueva.id = datos.siguienteId;
+    datos.siguienteId += 1;
     datos.tareas.push(nueva);
     this.repositorio.guardar(datos);
     return { ...nueva };
