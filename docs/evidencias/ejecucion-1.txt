@@ -1,0 +1,228 @@
+# Comando: npx jest --runInBand
+# Fecha: 2026-12-06 19:39:50 (UTC-5)
+# Commit: 4686f87 (main)
+# Node v24.22.1 · Jest 30.5.2
+
+FAIL tests/gestor.test.js
+  Operaciones básicas (casos positivos)
+    ✓ CP-01 crear tarea válida: valores por defecto y persistencia en JSON (3 ms)
+    ✓ CP-01 crear tarea con descripción y prioridad (normaliza espacios) (1 ms)
+    ✓ CP-02 consultar: listar todas y obtener por id (número o texto) (5 ms)
+    ✓ CP-03 filtrar la consulta por estado (1 ms)
+    ✓ CP-04 actualizar estado pendiente → en_progreso → completada (1 ms)
+    ✓ CP-05 eliminar una tarea existente sin afectar a las demás (1 ms)
+    ✕ CP-06 los ids no se repiten después de eliminar (2 ms)
+    ✕ CP-06 un archivo sin siguienteId continúa desde el id máximo (1 ms)
+  Entradas inválidas en operaciones (casos negativos)
+    ✓ CP-09 estado no válido ("terminada") se rechaza y la tarea no cambia (2 ms)
+    ✓ CP-09 estado no válido ("") se rechaza y la tarea no cambia (1 ms)
+    ✓ CP-09 estado no válido (undefined) se rechaza y la tarea no cambia (1 ms)
+    ✓ CP-09 estado no válido ("COMPLETADA") se rechaza y la tarea no cambia (1 ms)
+    ✓ CP-10 id inexistente en consultar, actualizar y eliminar (1 ms)
+    ✓ CP-10 id con formato inválido ("abc") (1 ms)
+    ✓ CP-10 id con formato inválido (0) (1 ms)
+    ✓ CP-10 id con formato inválido (-1)
+    ✓ CP-10 id con formato inválido (1.5)
+    ✓ CP-10 id con formato inválido ("")
+    ✓ CP-10 id con formato inválido (null) (1 ms)
+
+  ● Operaciones básicas (casos positivos) › CP-06 los ids no se repiten después de eliminar
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 3
+
+      76 |     env.gestor.eliminar(2);
+      77 |     const nueva = env.gestor.crear({ titulo: 'Tarea cuatro' });
+    > 78 |     expect(nueva.id).toBe(4);
+         |                      ^
+      79 |     const ids = env.gestor.listar().map((t) => t.id);
+      80 |     expect(new Set(ids).size).toBe(ids.length);
+      81 |   });
+
+      at Object.toBe (tests/gestor.test.js:78:22)
+
+  ● Operaciones básicas (casos positivos) › CP-06 un archivo sin siguienteId continúa desde el id máximo
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 3
+
+      89 |       ],
+      90 |     });
+    > 91 |     expect(env.gestor.crear({ titulo: 'Nueva' }).id).toBe(6);
+         |                                                      ^
+      92 |   });
+      93 | });
+      94 |
+
+      at Object.toBe (tests/gestor.test.js:91:54)
+
+FAIL tests/cli.test.js
+  Interfaz de línea de comandos (integración)
+    ✓ CP-14 flujo completo: crear, listar, ver, estado y eliminar (2 ms)
+    ✓ CP-14 error controlado con código 1: ["crear","  "] (1 ms)
+    ✓ CP-14 error controlado con código 1: ["estado","1","terminada"] (1 ms)
+    ✓ CP-14 error controlado con código 1: ["eliminar","7"]
+    ✓ CP-14 error controlado con código 1: ["crear","Tarea","--prioridad"] (1 ms)
+    ✓ CP-14 error controlado con código 1: ["borrar","1"]
+    ✓ CP-14 ayuda sin comando (1 ms)
+    ✓ CP-14 error de persistencia devuelve código 2 (1 ms)
+    ✕ CP-14 proceso real: códigos de salida y archivo dañado (CP-13 de extremo a extremo) (55 ms)
+
+  ● Interfaz de línea de comandos (integración) › CP-14 proceso real: códigos de salida y archivo dañado (CP-13 de extremo a extremo)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      90 |     fs.writeFileSync(env.archivo, '{ esto no es JSON');
+      91 |     const rec = spawnSync(process.execPath, [CLI, 'listar'], opts);
+    > 92 |     expect(rec.status).toBe(0);
+         |                        ^
+      93 |     expect(rec.stderr).toMatch(/^Aviso: El archivo de datos estaba dañado/);
+      94 |     expect(rec.stdout).toMatch(/No hay tareas registradas/);
+      95 |
+
+      at Object.toBe (tests/cli.test.js:92:24)
+
+FAIL tests/recuperacion.test.js
+  Recuperación ante fallos de persistencia
+    ✓ CP-12 archivo inexistente: lista vacía y se crea al guardar (1 ms)
+    ✓ CP-12 directorio de datos inexistente se crea automáticamente (1 ms)
+    ✕ CP-13 JSON truncado: no se cae, respalda el archivo y continúa (3 ms)
+    ✕ CP-13 estructura no reconocida se trata como archivo dañado (1 ms)
+    ✕ CP-13 tarea con estado desconocido invalida el archivo (3 ms)
+    ✓ CP-13 la escritura es atómica: no quedan archivos temporales (1 ms)
+
+  ● Recuperación ante fallos de persistencia › CP-13 JSON truncado: no se cae, respalda el archivo y continúa
+
+    expect(received).not.toThrow()
+
+    Error name:    "SyntaxError"
+    Error message: "Unterminated string in JSON at position 60 (line 1 column 61)"
+
+          27 |     }
+          28 |
+        > 29 |     return JSON.parse(contenido);
+             |                 ^
+          30 |   }
+          31 |
+          32 |   guardar(datos) {
+
+      at RepositorioJSON.parse [as cargar] (src/repositorio.js:29:17)
+      at GestorTareas.cargar (src/gestor.js:38:41)
+      at listar (tests/recuperacion.test.js:35:29)
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.toThrow (tests/recuperacion.test.js:35:43)
+      at Object.toThrow (tests/recuperacion.test.js:35:43)
+
+  ● Recuperación ante fallos de persistencia › CP-13 estructura no reconocida se trata como archivo dañado
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: []
+    Received: "no es una lista"
+
+      42 |   test('CP-13 estructura no reconocida se trata como archivo dañado', () => {
+      43 |     fs.writeFileSync(env.archivo, JSON.stringify({ tareas: 'no es una lista' }));
+    > 44 |     expect(env.gestor.listar()).toEqual([]);
+         |                                 ^
+      45 |     expect(respaldos()).toHaveLength(1);
+      46 |     expect(env.avisos).toHaveLength(1);
+      47 |   });
+
+      at Object.toEqual (tests/recuperacion.test.js:44:33)
+
+  ● Recuperación ante fallos de persistencia › CP-13 tarea con estado desconocido invalida el archivo
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "estado": "perdida",
+    +     "id": 1,
+    +     "titulo": "X",
+    +   },
+    + ]
+
+      52 |       JSON.stringify({ tareas: [{ id: 1, titulo: 'X', estado: 'perdida' }] })
+      53 |     );
+    > 54 |     expect(env.gestor.listar()).toEqual([]);
+         |                                 ^
+      55 |     expect(respaldos()).toHaveLength(1);
+      56 |   });
+      57 |
+
+      at Object.toEqual (tests/recuperacion.test.js:54:33)
+
+FAIL tests/validacion.test.js
+  Validación de entradas (negativos y valores límite)
+    ✓ CP-07 título vacío se rechaza y no se crea el archivo (2 ms)
+    ✕ CP-07 título solo espacios se rechaza y no se crea el archivo (1 ms)
+    ✕ CP-07 título espacios y una letra se rechaza y no se crea el archivo
+    ✓ CP-07 título omitido se rechaza y no se crea el archivo
+    ✓ CP-08 límite de título con 2 caracteres → válido: false (1 ms)
+    ✓ CP-08 límite de título con 3 caracteres → válido: true
+    ✓ CP-08 límite de título con 100 caracteres → válido: true
+    ✓ CP-08 límite de título con 101 caracteres → válido: false (1 ms)
+    ✓ CP-08 límite de descripción con 500 caracteres → válido: true
+    ✓ CP-08 límite de descripción con 501 caracteres → válido: false (1 ms)
+    ✓ CP-11 tipo o valor inválido: título numérico
+    ✓ CP-11 tipo o valor inválido: título null (1 ms)
+    ✓ CP-11 tipo o valor inválido: título objeto
+    ✓ CP-11 tipo o valor inválido: descripción numérica
+    ✓ CP-11 tipo o valor inválido: prioridad fuera del catálogo
+    ✓ CP-11 crear sin argumentos se rechaza con error controlado
+
+  ● Validación de entradas (negativos y valores límite) › CP-07 título solo espacios se rechaza y no se crea el archivo
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: ErrorValidacion
+
+    Received function did not throw
+
+      19 |     ['omitido', undefined],
+      20 |   ])('CP-07 título %s se rechaza y no se crea el archivo', (_nombre, titulo) => {
+    > 21 |     expect(() => env.gestor.crear({ titulo })).toThrow(ErrorValidacion);
+         |                                                ^
+      22 |     expect(fs.existsSync(env.archivo)).toBe(false);
+      23 |   });
+      24 |
+
+      at toThrow (tests/validacion.test.js:21:48)
+
+  ● Validación de entradas (negativos y valores límite) › CP-07 título espacios y una letra se rechaza y no se crea el archivo
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: ErrorValidacion
+
+    Received function did not throw
+
+      19 |     ['omitido', undefined],
+      20 |   ])('CP-07 título %s se rechaza y no se crea el archivo', (_nombre, titulo) => {
+    > 21 |     expect(() => env.gestor.crear({ titulo })).toThrow(ErrorValidacion);
+         |                                                ^
+      22 |     expect(fs.existsSync(env.archivo)).toBe(false);
+      23 |   });
+      24 |
+
+      at toThrow (tests/validacion.test.js:21:48)
+
+Test Suites: 4 failed, 4 total
+Tests:       8 failed, 42 passed, 50 total
+Snapshots:   0 total
+Time:        0.459 s
+Ran all test suites.
+
+[código de salida: 1]

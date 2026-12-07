@@ -1,0 +1,44 @@
+# Reproducción manual de DEF-01 y DEF-02 con la versión inicial
+# Fecha: 2026-12-06 19:39 (UTC-5)
+
+## DEF-01
+$ printf '{ "version": 1, "tareas": [ {"id": 1, "titu' > data.tmp && mkdir -p data && mv data.tmp data/tareas.json
+
+$ node src/cli.js listar; echo "código de salida: $?"
+/home/luis/vvs-u4-auditoria-calidad/src/cli.js:103
+    throw e;
+    ^
+
+SyntaxError: Unterminated string in JSON at position 43 (line 1 column 44)
+    at JSON.parse (<anonymous>)
+    at RepositorioJSON.cargar (/home/luis/vvs-u4-auditoria-calidad/src/repositorio.js:29:17)
+    at GestorTareas.listar (/home/luis/vvs-u4-auditoria-calidad/src/gestor.js:38:41)
+    at ejecutar (/home/luis/vvs-u4-auditoria-calidad/src/cli.js:68:31)
+    at Object.<anonymous> (/home/luis/vvs-u4-auditoria-calidad/src/cli.js:108:22)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+
+Node.js v24.22.1
+código de salida: 1
+
+## DEF-02
+$ for t in "Tarea uno" "Tarea dos" "Tarea tres"; do node src/cli.js crear "$t"; done
+Tarea creada: #1 [pendiente] Tarea uno (prioridad media)
+Tarea creada: #2 [pendiente] Tarea dos (prioridad media)
+Tarea creada: #3 [pendiente] Tarea tres (prioridad media)
+$ node src/cli.js eliminar 2
+Tarea eliminada: #2 Tarea dos
+$ node src/cli.js crear "Tarea cuatro"
+Tarea creada: #3 [pendiente] Tarea cuatro (prioridad media)
+$ node src/cli.js listar
+#1 [pendiente] Tarea uno (prioridad media)
+#3 [pendiente] Tarea tres (prioridad media)
+#3 [pendiente] Tarea cuatro (prioridad media)
+$ node src/cli.js eliminar 3
+Tarea eliminada: #3 Tarea tres
+$ node src/cli.js listar
+#1 [pendiente] Tarea uno (prioridad media)
+#3 [pendiente] Tarea cuatro (prioridad media)
