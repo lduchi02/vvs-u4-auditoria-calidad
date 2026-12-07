@@ -3,12 +3,36 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ErrorPersistencia } = require('./errores');
+const { ESTADOS } = require('./validacion');
 
 const datosVacios = () => ({ version: 1, tareas: [] });
+
+function esTareaValida(t) {
+  return (
+    t !== null &&
+    typeof t === 'object' &&
+    Number.isInteger(t.id) &&
+    t.id > 0 &&
+    typeof t.titulo === 'string' &&
+    ESTADOS.includes(t.estado)
+  );
+}
+
+function esEstructuraValida(datos) {
+  return (
+    datos !== null &&
+    typeof datos === 'object' &&
+    Array.isArray(datos.tareas) &&
+    datos.tareas.every(esTareaValida)
+  );
+}
+
+const marcaTiempo = () => new Date().toISOString().replace(/[:.]/g, '-');
 
 /**
  * Persistencia en un archivo JSON.
  * - Archivo inexistente: se trabaja con una lista vacía y se crea al guardar.
+ * - Archivo dañado: se conserva una copia (.corrupto-<fecha>) y se continúa con una lista vacía.
  * - Escritura atómica: se escribe un temporal y luego se renombra.
  */
 class RepositorioJSON {
@@ -26,7 +50,26 @@ class RepositorioJSON {
       throw new ErrorPersistencia(`No se pudo leer ${this.archivo}: ${err.message}`, err);
     }
 
-    return JSON.parse(contenido);
+    let datos;
+    try {
+      datos = JSON.parse(contenido);
+    } catch (err) {
+      return this.recuperar(`JSON inválido: ${err.message}`);
+    }
+    if (!esEstructuraValida(datos)) {
+      return this.recuperar('estructura de datos no reconocida');
+    }
+    return datos;
+  }
+
+  recuperar(motivo) {
+    const respaldo = `${this.archivo}.corrupto-${marcaTiempo()}`;
+    fs.renameSync(this.archivo, respaldo);
+    this.avisar(
+      `El archivo de datos estaba dañado (${motivo}). ` +
+        `Se guardó una copia en ${path.basename(respaldo)} y se inicia una lista vacía.`
+    );
+    return datosVacios();
   }
 
   guardar(datos) {
@@ -41,4 +84,4 @@ class RepositorioJSON {
   }
 }
 
-module.exports = { RepositorioJSON };
+module.exports = { RepositorioJSON, esEstructuraValida };
