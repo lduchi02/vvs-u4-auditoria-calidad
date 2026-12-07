@@ -1,0 +1,49 @@
+{
+  "name": "vvs-u4-auditoria-calidad",
+  "version": "1.0.0",
+  "description": "Gestor de tareas en Node.js evaluado con ISO/IEC 25010 e ISO/IEC/IEEE 29119 (VVS - Unidad 4)",
+  "main": "src/cli.js",
+  "bin": {
+    "tareas": "src/cli.js"
+  },
+  "scripts": {
+    "tareas": "node src/cli.js",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage"
+  },
+  "keywords": [
+    "iso-25010",
+    "iso-29119",
+    "jest",
+    "gestor-de-tareas"
+  ],
+  "author": "Luis Duchi",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "verbose": true,
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "text-summary",
+      "lcov"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statements": 85,
+        "branches": 80,
+        "functions": 85,
+        "lines": 85
+      }
+    }
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
