@@ -5,7 +5,7 @@ const path = require('node:path');
 const { ErrorPersistencia } = require('./errores');
 const { ESTADOS } = require('./validacion');
 
-const datosVacios = () => ({ version: 1, tareas: [] });
+const datosVacios = () => ({ version: 1, siguienteId: 1, tareas: [] });
 
 function esTareaValida(t) {
   return (
@@ -25,6 +25,16 @@ function esEstructuraValida(datos) {
     Array.isArray(datos.tareas) &&
     datos.tareas.every(esTareaValida)
   );
+}
+
+/** Garantiza un siguienteId mayor que cualquier id existente (archivos antiguos no lo traen). */
+function normalizar(datos) {
+  const maximo = datos.tareas.reduce((max, t) => Math.max(max, t.id), 0);
+  const siguienteId =
+    Number.isInteger(datos.siguienteId) && datos.siguienteId > maximo
+      ? datos.siguienteId
+      : maximo + 1;
+  return { version: 1, siguienteId, tareas: datos.tareas };
 }
 
 const marcaTiempo = () => new Date().toISOString().replace(/[:.]/g, '-');
@@ -59,7 +69,7 @@ class RepositorioJSON {
     if (!esEstructuraValida(datos)) {
       return this.recuperar('estructura de datos no reconocida');
     }
-    return datos;
+    return normalizar(datos);
   }
 
   recuperar(motivo) {
