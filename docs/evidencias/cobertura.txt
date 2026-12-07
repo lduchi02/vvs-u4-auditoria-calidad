@@ -1,0 +1,34 @@
+# Comando: npx jest --runInBand --coverage --verbose=false
+# Fecha: 2026-12-06 19:43:59 (UTC-5)
+# Commit: 8c0c12c (fix/defectos-ejecucion-1)
+# Node v24.22.1 · Jest 30.5.2
+
+PASS tests/gestor.test.js
+PASS tests/cli.test.js
+PASS tests/validacion.test.js
+PASS tests/recuperacion.test.js
+----------------|---------|----------|---------|---------|-------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------|---------|----------|---------|---------|-------------------
+All files       |   98.36 |     91.3 |   94.28 |    98.8 |                   
+ cli.js         |      95 |       75 |      80 |   96.42 | 103,108           
+ errores.js     |     100 |      100 |     100 |     100 |                   
+ gestor.js      |     100 |      100 |     100 |     100 |                   
+ repositorio.js |     100 |      100 |    90.9 |     100 |                   
+ validacion.js  |     100 |      100 |     100 |     100 |                   
+----------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.36% ( 181/184 )
+Branches     : 91.3% ( 84/92 )
+Functions    : 94.28% ( 33/35 )
+Lines        : 98.8% ( 165/167 )
+================================================================================
+
+Test Suites: 4 passed, 4 total
+Tests:       50 passed, 50 total
+Snapshots:   0 total
+Time:        0.624 s, estimated 1 s
+Ran all test suites.
+
+[código de salida: 0]

@@ -1,0 +1,75 @@
+# Comando: npx jest --runInBand
+# Fecha: 2026-12-06 19:43:58 (UTC-5)
+# Commit: 8c0c12c (fix/defectos-ejecucion-1)
+# Node v24.22.1 · Jest 30.5.2
+
+PASS tests/gestor.test.js
+  Operaciones básicas (casos positivos)
+    ✓ CP-01 crear tarea válida: valores por defecto y persistencia en JSON (5 ms)
+    ✓ CP-01 crear tarea con descripción y prioridad (normaliza espacios) (2 ms)
+    ✓ CP-02 consultar: listar todas y obtener por id (número o texto) (2 ms)
+    ✓ CP-03 filtrar la consulta por estado (2 ms)
+    ✓ CP-04 actualizar estado pendiente → en_progreso → completada (2 ms)
+    ✓ CP-05 eliminar una tarea existente sin afectar a las demás (2 ms)
+    ✓ CP-06 los ids no se repiten después de eliminar (2 ms)
+    ✓ CP-06 un archivo sin siguienteId continúa desde el id máximo (1 ms)
+  Entradas inválidas en operaciones (casos negativos)
+    ✓ CP-09 estado no válido ("terminada") se rechaza y la tarea no cambia (5 ms)
+    ✓ CP-09 estado no válido ("") se rechaza y la tarea no cambia (2 ms)
+    ✓ CP-09 estado no válido (undefined) se rechaza y la tarea no cambia (2 ms)
+    ✓ CP-09 estado no válido ("COMPLETADA") se rechaza y la tarea no cambia (2 ms)
+    ✓ CP-10 id inexistente en consultar, actualizar y eliminar (4 ms)
+    ✓ CP-10 id con formato inválido ("abc") (1 ms)
+    ✓ CP-10 id con formato inválido (0) (1 ms)
+    ✓ CP-10 id con formato inválido (-1) (10 ms)
+    ✓ CP-10 id con formato inválido (1.5) (1 ms)
+    ✓ CP-10 id con formato inválido ("")
+    ✓ CP-10 id con formato inválido (null) (1 ms)
+
+PASS tests/cli.test.js
+  Interfaz de línea de comandos (integración)
+    ✓ CP-14 flujo completo: crear, listar, ver, estado y eliminar (2 ms)
+    ✓ CP-14 error controlado con código 1: ["crear","  "] (1 ms)
+    ✓ CP-14 error controlado con código 1: ["estado","1","terminada"]
+    ✓ CP-14 error controlado con código 1: ["eliminar","7"] (1 ms)
+    ✓ CP-14 error controlado con código 1: ["crear","Tarea","--prioridad"]
+    ✓ CP-14 error controlado con código 1: ["borrar","1"] (1 ms)
+    ✓ CP-14 ayuda sin comando
+    ✓ CP-14 error de persistencia devuelve código 2 (1 ms)
+    ✓ CP-14 proceso real: códigos de salida y archivo dañado (CP-13 de extremo a extremo) (116 ms)
+
+PASS tests/validacion.test.js
+  Validación de entradas (negativos y valores límite)
+    ✓ CP-07 título vacío se rechaza y no se crea el archivo (4 ms)
+    ✓ CP-07 título solo espacios se rechaza y no se crea el archivo (2 ms)
+    ✓ CP-07 título espacios y una letra se rechaza y no se crea el archivo (1 ms)
+    ✓ CP-07 título omitido se rechaza y no se crea el archivo (1 ms)
+    ✓ CP-08 límite de título con 2 caracteres → válido: false (1 ms)
+    ✓ CP-08 límite de título con 3 caracteres → válido: true
+    ✓ CP-08 límite de título con 100 caracteres → válido: true
+    ✓ CP-08 límite de título con 101 caracteres → válido: false (1 ms)
+    ✓ CP-08 límite de descripción con 500 caracteres → válido: true (1 ms)
+    ✓ CP-08 límite de descripción con 501 caracteres → válido: false
+    ✓ CP-11 tipo o valor inválido: título numérico
+    ✓ CP-11 tipo o valor inválido: título null (1 ms)
+    ✓ CP-11 tipo o valor inválido: título objeto
+    ✓ CP-11 tipo o valor inválido: descripción numérica
+    ✓ CP-11 tipo o valor inválido: prioridad fuera del catálogo
+    ✓ CP-11 crear sin argumentos se rechaza con error controlado (2 ms)
+
+PASS tests/recuperacion.test.js
+  Recuperación ante fallos de persistencia
+    ✓ CP-12 archivo inexistente: lista vacía y se crea al guardar (2 ms)
+    ✓ CP-12 directorio de datos inexistente se crea automáticamente (1 ms)
+    ✓ CP-13 JSON truncado: no se cae, respalda el archivo y continúa (2 ms)
+    ✓ CP-13 estructura no reconocida se trata como archivo dañado (1 ms)
+    ✓ CP-13 tarea con estado desconocido invalida el archivo
+    ✓ CP-13 la escritura es atómica: no quedan archivos temporales (1 ms)
+
+Test Suites: 4 passed, 4 total
+Tests:       50 passed, 50 total
+Snapshots:   0 total
+Time:        0.578 s, estimated 1 s
+Ran all test suites.
+
+[código de salida: 0]
